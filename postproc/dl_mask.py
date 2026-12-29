@@ -10,7 +10,7 @@ import sys
 
 # ---------------------- CLI arguments ---------------------- #
 if len(sys.argv) < 3:
-    print("Usage: python dL_masked_h5_file_generator_multiple_files.py <infile> <target_dL>")
+    print("Usage: python postproc/dl_mask.py <chain.h5> <target_dL_Mpc>")
     sys.exit(1)
 
 infile = sys.argv[1]

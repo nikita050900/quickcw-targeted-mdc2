@@ -14,7 +14,7 @@ import numpy as np
 import QuickCW.QuickCW_G2D2 as QuickCW
 from QuickCW.QuickMCMCUtils import ChainParams
 
-from config import DATA_DIR, H5_DIR
+from config import PROJECT_DIR, DATA_DIR, H5_DIR
 
 np.seterr(all='raise')
 
@@ -46,7 +46,7 @@ T_max = 3.
 n_chain = 4
 
 #make sure this points to your white noise dictionary
-noisefile = os.path.join(DATA_DIR, "noise_files/fit_psr_noise_dataset2.json")
+noisefile = os.path.join(PROJECT_DIR, "dataset/noise_files/fit_psr_noise_dataset2.json")
 
 #make sure this points to the RN empirical distribution file you plan to use (or set to None to not use empirical distributions)
 rn_emp_dist_file = None

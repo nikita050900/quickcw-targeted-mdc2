@@ -4,7 +4,7 @@
 # from source and apply the modules in quickcw_patches/ as described in
 # quickcw_patches/README.md.
 #
-#   git clone https://github.com/bencebecsy/QuickCW.git
+#   git clone https://github.com/nanograv/QuickCW.git
 #   pip install -e QuickCW
 #   cp quickcw_patches/*.py QuickCW/QuickCW/
 

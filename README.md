@@ -25,7 +25,7 @@ modified modules and their differences from upstream are listed in
 config.py          paths and the chain file of each run
 env.sh             the same paths for the submit scripts
 quickcw_patches/   modified QuickCW modules (priors of Table 1, reference epoch)
-dataset/           pulsar objects and noise models from the MDC2 par and tim files
+dataset/           pulsar objects and single pulsar noise runs; noise_files/ has the two json files we used
 runs/              drivers and submit scripts for Runs A to F
 postproc/          Mc clipping value (Equation 8) and the dL mask
 analysis/          tables
@@ -55,15 +55,22 @@ The block bootstrap of Section 3.2 is `block_bootstrap` in
 
 ## Running
 
-1. Get the MDC2 data from https://github.com/ipta/mdc2. Install QuickCW with
-   the modules of `quickcw_patches/` and then `pip install -r requirements.txt`.
+1. Get the MDC2 data from https://github.com/ipta/mdc2 (group2/dataset_1 is
+   G2D1, group2/dataset_2 is G2D2). Install QuickCW with the modules of
+   `quickcw_patches/`, then `pip install -r requirements.txt`.
 2. Set the paths in `env.sh` and source it.
-3. Build the pulsar objects and noise files with the scripts in `dataset/`.
+3. `dataset/make_pulsar_objects.py` builds the pickled Pulsar objects for
+   each dataset (tempo2). The fixed white noise values come from
+   `dataset/noise_files/fit_psr_noise_dataset{1,2}.json`, which are the
+   posterior means of the single pulsar runs in
+   `dataset/single_pulsar_noise.py`. The run scripts read these json files
+   directly, so step 3 only needs the pulsar pickles.
 4. Submit Runs A to F with `runs/submit_A.sh` to `runs/submit_F.sh`. Each run
    stores 1e8 samples (1e9 iterations, thinned by 10) and took about 9.5 hours
    on four cores with a peak memory of 1.4 GB.
 5. Put the Enterprise and QuickCW direct chains in the same directory under
-   the names listed in `config.py`.
+   the names listed in `config.py`. Those runs come from the two repositories
+   above, with the setup of Table 1 and Table 2 of the paper.
 6. From the top of the repository run the analysis scripts and then the
    figure scripts as modules, for example
 
@@ -82,13 +89,17 @@ a few GB of memory.
 ## Data
 
 The dL masked posteriors of Runs A to F are at
-https://doi.org/10.5281/zenodo.21813180. `postproc/dl_mask.py` writes these
-files from the full chains. The full chains are about 20 GB per run and are
+https://doi.org/10.5281/zenodo.21813180, in the format written by
+`postproc/dl_mask.py`. The full chains are about 20 GB per run and are
 available on request.
 
 ## Citing
 
 Please cite the paper and QuickCW (Bécsy, Cornish and Digman 2022, Phys.
-Rev. D 105, 122003).
+Rev. D 105, 122003), whose modified modules this repository builds on. If you
+use the Enterprise or QuickCW direct chains, also cite the NANOGrav 15 yr
+targeted search paper (Agarwal et al. 2026, ApJL 998, L11) for the Enterprise
+code and Dey et al. (2026, arXiv:2607.26051) for the targeted branch of
+QuickCW.
 
 Released under the MIT license.

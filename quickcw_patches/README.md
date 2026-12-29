@@ -10,7 +10,7 @@ Install upstream QuickCW first, then copy these files into the installed
 package so that they sit beside `QuickCW.py`:
 
 ```
-git clone https://github.com/bencebecsy/QuickCW.git
+git clone https://github.com/nanograv/QuickCW.git
 pip install -e QuickCW
 cp quickcw_patches/*.py QuickCW/QuickCW/
 ```
