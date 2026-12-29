@@ -1,65 +1,94 @@
-# Targeted continuous wave searches with pulsar timing arrays
+# Targeted continuous wave searches on the IPTA MDC2 datasets
 
-Companion code for **"Adapting QuickCW for Targeted Continuous Wave Searches
-with Pulsar Timing Arrays"**, N. Agarwal, B. Larsen, L. Dey, S. Burke-Spolaor,
-B. Bécsy, W. Fiore and C. A. Witt, in preparation. The paper has the method,
-the run definitions and the results; this repository has the code. The
-sampler is QuickCW (Bécsy et al. 2022) and is not redistributed here; the
-modified modules and every difference from upstream are documented in
+Code for "Validation and Benchmarking of Targeted Continuous Wave Search
+Pipelines for Pulsar Timing Arrays", N. Agarwal, B. Larsen, S. Burke-Spolaor,
+L. Dey, B. Bécsy, W. Fiore and C. A. Witt (in preparation).
+
+The paper compares three pipelines on the IPTA MDC2 datasets G2D1 (GWB only)
+and G2D2 (CW and GWB):
+
+| Runs | Pipeline | Code |
+|---|---|---|
+| A to F | QuickCW mask: QuickCW with Mc clipping and a dL mask applied after sampling | this repository |
+| G to J | Enterprise | https://github.com/blarsen10/targeted_cws_ng15_public |
+| K to N | QuickCW direct: QuickCW sampling dL instead of h0 | https://github.com/lanky441/QuickCW/tree/targeted |
+
+This repository holds the QuickCW mask runs and the analysis that produces
+the numbers and figures of the paper from the chains of all three pipelines.
+QuickCW itself (Bécsy, Cornish and Digman 2022) is not redistributed. The
+modified modules and their differences from upstream are listed in
 `quickcw_patches/README.md`.
 
 ## Layout
 
 ```
-config.py            paths, set by environment variable, used by every script
-env.sh               shell counterpart, sourced by the submit scripts
-quickcw_patches/     the four modified QuickCW modules, and what changed
-dataset/             build pulsar objects and per pulsar noise models
-runs/                one driver per configuration, one submit script per run
-postproc/            dL masking, chirp mass range, chain thinning
-benchmarks/          per update timing, autocorrelation, ESS and throughput
-figures/             the paper figures
-results/             the Section 5 summary numbers
-quickcw_dl/          pointer to the QuickCW-dL runs L to O
+config.py          paths and the chain file of each run
+env.sh             the same paths for the submit scripts
+quickcw_patches/   modified QuickCW modules (priors of Table 1, reference epoch)
+dataset/           pulsar objects and noise models from the MDC2 par and tim files
+runs/              drivers and submit scripts for Runs A to F
+postproc/          Mc clipping value (Equation 8) and the dL mask
+analysis/          tables
+figures/           figures
 ```
 
-Runs A to G of Table 3 map one to one to the submit scripts in `runs/`, and
-the scripts in `figures/` map one to one to the paper figures; each script
-header names the chain files it reads. Runs H to K are B. Larsen's
-Enterprise analyses, at https://github.com/blarsen10/targeted_cws_ng15_public.
-Runs L to O use QuickCW-dL, see `quickcw_dl/`.
+## Where each result comes from
 
-## Reproducing
+| Paper | Script |
+|---|---|
+| Table 3, Table 4, B10 of Runs A and B | `analysis/bayes_factors.py` |
+| Section 5.2, recovered parameters | `analysis/parameter_recovery.py` |
+| Table 5 and the values in Figure 6 | `analysis/gwb.py` |
+| Table 6 | `analysis/upper_limits.py` |
+| Table 8 | `analysis/ess.py` |
+| Figure 1 | `figures/fig1_mask_effect.py` |
+| Figure 2 | `analysis/ntol_sweep.py`, `figures/fig2_ntol_sweep.py` |
+| Figure 3 | `figures/fig3_dl_mc_plane.py` |
+| Figure 4 | `figures/fig4_corner.py broad`, `figures/fig4_corner.py fixed` |
+| Figure 5 | `analysis/ntol_sweep.py`, `figures/fig5_mc_vs_ntol.py` |
+| Figure 6 | `figures/fig6_gwb_bf_vs_ul.py` |
+| Figure 7 | `figures/fig7_mc_posteriors.py` |
+| Figure 8 | `analysis/freq_segmented.py`, `figures/fig8_freq_segmented.py` |
 
-Get the IPTA MDC2 data from https://github.com/ipta/mdc2, install QuickCW
-with the patches as described in `quickcw_patches/README.md`, then
-`pip install -r requirements.txt`. Set the paths in `env.sh` and source it
-once per shell. Build the inputs with the `dataset/` scripts, submit runs
-from `runs/`, mask and thin with `postproc/`, then benchmarks and figures.
-Each run took about 9.5 hours on four cores at about 1.2 GB peak memory.
+The block bootstrap of Section 3.2 is `block_bootstrap` in
+`analysis/common.py`.
+
+## Running
+
+1. Get the MDC2 data from https://github.com/ipta/mdc2. Install QuickCW with
+   the modules of `quickcw_patches/` and then `pip install -r requirements.txt`.
+2. Set the paths in `env.sh` and source it.
+3. Build the pulsar objects and noise files with the scripts in `dataset/`.
+4. Submit Runs A to F with `runs/submit_A.sh` to `runs/submit_F.sh`. Each run
+   stores 1e8 samples (1e9 iterations, thinned by 10) and took about 9.5 hours
+   on four cores with a peak memory of 1.4 GB.
+5. Put the Enterprise and QuickCW direct chains in the same directory under
+   the names listed in `config.py`.
+6. From the top of the repository run the analysis scripts and then the
+   figure scripts as modules, for example
+
+```
+python -m analysis.upper_limits
+python -m analysis.ntol_sweep
+python -m figures.fig2_ntol_sweep
+python -m figures.fig4_corner broad
+```
+
+The analysis scripts read the full chains and apply the mask themselves.
+They write small json files to the output directory, and the figure scripts
+that need them say so in their header. Scripts that read a full chain need
+a few GB of memory.
 
 ## Data
 
-The dL masked posterior files for Runs A to F are deposited at
-https://doi.org/10.5281/zenodo.21813180. The raw chains (about 141 GB
-across the eleven QuickCW family runs), the reduced comparison chains the
-figure scripts read, the frozen conda environment and the QuickCW-dL run
-drivers are available from the corresponding author on reasonable request.
+The dL masked posteriors of Runs A to F are at
+https://doi.org/10.5281/zenodo.21813180. `postproc/dl_mask.py` writes these
+files from the full chains. The full chains are about 20 GB per run and are
+available on request.
 
 ## Citing
 
-Please cite the paper (the entry below will be updated on publication) and
-QuickCW (Bécsy, Cornish and Digman 2022, Phys. Rev. D 105, 122003).
-
-```
-@ARTICLE{Agarwal2026,
-       author = {{Agarwal}, Nikita and {Larsen}, Bjorn and {Dey}, Lankeswar and
-                 {Burke-Spolaor}, Sarah and {B{\'e}csy}, Bence and {Fiore}, William and
-                 {Witt}, Caitlin A.},
-        title = "{Adapting QuickCW for Targeted Continuous Wave Searches with Pulsar Timing Arrays}",
-         year = 2026,
-         note = {in preparation},
-}
-```
+Please cite the paper and QuickCW (Bécsy, Cornish and Digman 2022, Phys.
+Rev. D 105, 122003).
 
 Released under the MIT license.

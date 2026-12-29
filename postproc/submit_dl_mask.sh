@@ -1,6 +1,6 @@
 #!/bin/bash
-# Apply the dL mask to every QuickCW chain of Table 3 at the injected
-# distance of 75.4 Mpc. Section 4.1 of the paper.
+# Apply the dL mask to every QuickCW chain of Table 2 at the injected
+# distance of 75.4 Mpc. Section 3.3 of the paper.
 #
 #SBATCH --job-name=dl_mask
 #SBATCH --output=dl_mask_%j.out

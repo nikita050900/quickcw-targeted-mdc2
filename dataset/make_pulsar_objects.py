@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the enterprise Pulsar objects used by every run in Table 3.
+"""Build the enterprise Pulsar objects used by every run in Table 2.
 
 Reads the par and tim files of one IPTA MDC2 dataset and pickles the list of
 Pulsar objects into DATA_DIR/psr_objects/. The chain drivers in runs/ load

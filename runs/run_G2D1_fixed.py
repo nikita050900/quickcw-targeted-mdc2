@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Runs B and D of Table 3: G2D1 with fGW fixed to the EM value.
+"""Runs B and D of Table 2: G2D1 with fGW fixed to the EM value.
 
 Adapted from the QuickCW example driver by B. Becsy, N. J. Cornish and
 M. C. Digman. The prior modifications live in the patched QuickCW module
@@ -59,7 +59,7 @@ psr_dist_file = None
 
 save_dir = H5_DIR
 
-parser = argparse.ArgumentParser(description="Runs B and D of Table 3: G2D1, fGW fixed to the EM value.")
+parser = argparse.ArgumentParser(description="Runs B and D of Table 2: G2D1, fGW fixed to the EM value.")
 parser.add_argument(
     "--save_filename",
     type=str,

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Chirp mass prior range for a target at known distance and frequency.
 
-Section 4.3 of the paper. Once the sky position, luminosity distance and
+Section 3.5 of the paper. Once the sky position, luminosity distance and
 GW frequency of a target are fixed, the strain prior range translates into
 a chirp mass range through
 

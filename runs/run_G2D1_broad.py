@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Runs A and C of Table 3: G2D1 with a broad fGW prior.
+"""Runs A and C of Table 2: G2D1 with a broad fGW prior.
 
 Adapted from the QuickCW example driver by B. Becsy, N. J. Cornish and
 M. C. Digman. The prior modifications live in the patched QuickCW module
@@ -59,7 +59,7 @@ psr_dist_file = None
 
 save_dir = H5_DIR
 
-parser = argparse.ArgumentParser(description="Runs A and C of Table 3: G2D1, broad fGW.")
+parser = argparse.ArgumentParser(description="Runs A and C of Table 2: G2D1, broad fGW.")
 parser.add_argument(
     "--save_filename",
     type=str,

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run D of Table 3: G2D1, fixed fGW, upper limit prior
+# Run D of Table 2: G2D1, fixed fGW, upper limit prior
 #
 # SLURM template. Set the partition and any account string your site needs,
 # then submit with  sbatch submit_D.sh

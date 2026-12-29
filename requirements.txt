@@ -1,7 +1,7 @@
 # Environment used for the runs reported in the paper, Python 3.9.
 #
 # QuickCW is not on PyPI and is not installed as a package here. Install it
-# from source and apply the four modules in quickcw_patches/ as described in
+# from source and apply the modules in quickcw_patches/ as described in
 # quickcw_patches/README.md.
 #
 #   git clone https://github.com/bencebecsy/QuickCW.git
@@ -19,7 +19,7 @@ enterprise-pulsar==3.4.4
 enterprise_extensions==3.0.3
 PTMCMCSampler==2.1.2
 
-# astropy, healpy and libstempo came from conda-forge rather than PyPI, so
+# astropy and libstempo came from conda-forge rather than PyPI, so
 # they carry no pinned version here. Install them with conda:
 #
-#   conda install -c conda-forge astropy healpy libstempo
+#   conda install -c conda-forge astropy libstempo

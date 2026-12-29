@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Run E of Table 3: G2D2 with a broad fGW prior.
+"""Run E of Table 2: G2D2 with a broad fGW prior.
 
 Adapted from the QuickCW example driver by B. Becsy, N. J. Cornish and
 M. C. Digman. The prior modifications live in the patched QuickCW module

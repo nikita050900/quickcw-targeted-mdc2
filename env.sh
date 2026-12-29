@@ -1,5 +1,5 @@
 # Shell counterpart of config.py, sourced by the submit scripts.
-# Edit these four lines for your own system, then leave the rest alone.
+# Edit these lines for your own system.
 
 export MDC2_PROJECT_DIR="${MDC2_PROJECT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 export MDC2_DATA_DIR="${MDC2_DATA_DIR:-$MDC2_PROJECT_DIR/data}"
@@ -17,8 +17,7 @@ if [ -n "$CONDA_SETUP" ]; then
     conda activate "$QUICKCW_ENV"
 fi
 
-# The modified QuickCW modules in quickcw_mods/ must shadow the installed
-# package, so put the repository first on the path.
+# config.py lives at the top of the repository
 export PYTHONPATH="$MDC2_PROJECT_DIR:$PYTHONPATH"
 
 # Four threads, matching the runs reported in the paper.

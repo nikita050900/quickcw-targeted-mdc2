@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run B of Table 3: G2D1, fixed fGW, detection prior
+# Run B of Table 2: G2D1, fixed fGW, detection prior
 #
 # SLURM template. Set the partition and any account string your site needs,
 # then submit with  sbatch submit_B.sh
